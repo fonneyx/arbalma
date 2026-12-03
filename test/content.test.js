@@ -30,6 +30,13 @@ test('plan conditions use real option ids', () => {
   for (const s of content.STEPS) for (const w of s.when ?? []) assert.ok(ids.includes(w), w);
 });
 
+test('a promise alone gets a refusal step and no bank or police steps', () => {
+  const ids = (picked) => content.stepsFor(picked).map((x) => x.when ?? ['always']).flat();
+  assert.deepEqual(ids(['promised']), ['promised', 'always']);
+  assert.ok(ids(['card']).includes('card'));
+  assert.ok(!ids(['card']).includes('promised'));
+});
+
 test('each request screen has a matching sign', () => {
   for (const r of content.REQUESTS) assert.ok(SIGNS.some((x) => x.id === r.id && x.core), r.id);
 });

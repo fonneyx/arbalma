@@ -11,6 +11,7 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 .4rem; }
 p { margin: .4rem 0; overflow-wrap: anywhere; }
 a { color: inherit; }
 mark { background: var(--bait); color: var(--ink); padding: .05em .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lead { margin: -.4rem 0 1rem; font-size: 1.15rem; font-weight: 600; }
 .asks { display: grid; gap: .6rem; }
 .ask { display: grid; gap: .35rem; justify-items: start; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; }
 .ask mark { display: inline; justify-self: start; }
@@ -37,6 +38,7 @@ label { font-weight: 600; }
 .verdict.medium { background: var(--bait); }
 .verdict.low { border-color: var(--ok); }
 .plan { padding-left: 1.4rem; }
+.now { padding-left: 2rem; padding-top: .3rem; padding-bottom: .3rem; background: var(--card); border: 2px solid var(--stop); border-radius: 10px; padding-right: 1rem; }
 .plan li { margin: .7rem 0; padding-left: .3rem; }
 .plan li::marker { font-weight: 800; }
 .why { padding-left: 1.2rem; }
