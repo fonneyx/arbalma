@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': scripts on this page cannot send answers anywhere -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Arbalma помогает отказать, когда просят карту, код или счёт.">
+<link rel="icon" href="data:,">
+<title>Arbalma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#/" class="logo">Arbalma</a>
+  <div class="langs"><button type="button" data-lang="kk">Қаз</button><button type="button" data-lang="ru">Рус</button></div>
+  <p id="tagline"></p>
+</header>
+<main id="app"><noscript>Нужен JavaScript. JavaScript қажет.</noscript></main>
+<footer id="foot"></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
