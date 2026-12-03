@@ -2,4 +2,7 @@ node_modules/
 .DS_Store
 .claude/
 .impeccable/
-data/
+/data/
+.env
+.env.*
+!.env.example

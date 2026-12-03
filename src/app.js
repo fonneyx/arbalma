@@ -1,25 +1,20 @@
 import { SIGNS, rate } from './checker.js';
 import { UI, REQUESTS, DONE, NOW, stepsFor, CHANGED_MIND, BANK_NOTE, LAW, LINKS, FRIEND, FRIEND_SAYS, TRICKS, CHAT } from './content.js';
+import { G } from './data/game.js';
+import { h, t, icon, getLang, setLang, leave } from './ui.js';
+import { stats } from './state/progress.js';
+import { store } from './state/store.js';
+import { renderStatus, toast } from './modules/status.js';
+import { dashboard } from './modules/dashboard.js';
+import { simulator } from './modules/simulator.js';
+import { base } from './modules/base.js';
+import { blitz } from './modules/blitz.js';
 
-let lang = 'ru';
-try { if (localStorage.getItem('lang') === 'kk') lang = 'kk'; } catch { /* storage blocked */ }
-const t = (s) => s[lang];
 const root = document.getElementById('app');
 
-// Text always goes in as text nodes, never as HTML.
-function h(tag, props = {}, ...kids) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else if (k in el) el[k] = v;
-    else el.setAttribute(k, v);
-  }
-  el.append(...kids.flat());
-  return el;
-}
-
+// Help screens (the original Arbalma flows) go back to the help hub.
 const page = (title, ...kids) => [
-  h('a', { href: '#/', className: 'back' }, '← ' + t(UI.back)),
+  h('a', { href: '#/help', className: 'back' }, '← ' + t(UI.back)),
   h('h1', { tabIndex: -1 }, title),
   ...kids,
 ];
@@ -45,7 +40,12 @@ function copyBlock(text) {
 }
 
 const pages = {
-  '': () => [
+  '': () => dashboard(),
+  mission: (id) => simulator(id),
+  base: (id) => base(id),
+  blitz: () => blitz(),
+
+  help: () => [
     h('h1', { tabIndex: -1, className: 'hero' }, t(UI.homeTitle)),
     h('p', { className: 'lead' }, t(UI.homeLead)),
     h('nav', { className: 'asks' }, REQUESTS.map((r) =>
@@ -155,23 +155,46 @@ const pages = {
   },
 };
 
+// Which tab a route belongs to.
+const SECTION = { '': '', mission: '', base: 'base', blitz: 'blitz' };
+const TABS = [['', 'grid', G.navHome], ['base', 'book', G.navBase], ['blitz', 'bolt', G.navBlitz], ['help', 'buoy', G.navHelp]];
+
+function renderTabs(current) {
+  const nav = document.getElementById('tabs');
+  nav.setAttribute('aria-label', t(G.navHome));
+  nav.replaceChildren(...TABS.map(([id, ic, label]) =>
+    h('a', { href: '#/' + id, className: 'tab', 'aria-current': id === current ? 'page' : undefined }, icon(ic), h('span', {}, t(label)))));
+}
+
 function render() {
+  leave();
   const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
-  document.documentElement.lang = lang;
-  const view = (Object.hasOwn(pages, name) ? pages[name] : pages[''])(arg);
+  const known = Object.hasOwn(pages, name);
+  document.documentElement.lang = getLang();
+  const view = (known ? pages[name] : pages[''])(arg);
   root.replaceChildren(...view);
+  root.dataset.view = known ? name || 'home' : 'home';
+  renderTabs(known ? (SECTION[name] ?? 'help') : '');
+  renderStatus(document.getElementById('status'), stats(store.get()));
   document.getElementById('tagline').textContent = t(UI.tagline);
   document.getElementById('foot').textContent = t(UI.disclaimer);
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === getLang()));
 }
 
 for (const b of document.querySelectorAll('[data-lang]')) {
   b.addEventListener('click', () => {
-    lang = b.dataset.lang;
-    try { localStorage.setItem('lang', lang); } catch { /* storage blocked */ }
+    setLang(b.dataset.lang);
     render();
   });
 }
+
+store.subscribe((s, unlocked) => {
+  renderStatus(document.getElementById('status'), stats(s));
+  toast(document.getElementById('toast'), unlocked);
+});
+// A reset changes the dashboard itself, not just the status bar.
+const reset = store.reset;
+store.reset = () => { reset(); render(); };
 addEventListener('hashchange', () => {
   render();
   scrollTo(0, 0);

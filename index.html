@@ -4,20 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- connect-src 'none': scripts on this page cannot send answers anywhere -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="Arbalma помогает отказать, когда просят карту, код или счёт.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Arbalma: тренажёр, который учит распознавать мошенников и отказывать, когда просят карту, код или счёт.">
+<meta name="theme-color" content="#0d1014">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Arbalma</title>
+<link rel="preload" href="fonts/Onest.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <a href="#/" class="logo">Arbalma</a>
-  <div class="langs"><button type="button" data-lang="kk">Қаз</button><button type="button" data-lang="ru">Рус</button></div>
-  <p id="tagline"></p>
+<header class="top">
+  <div class="bar">
+    <a href="#/" class="logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Arbalma</a>
+    <div class="langs"><button type="button" data-lang="kk">Қаз</button><button type="button" data-lang="ru">Рус</button></div>
+  </div>
+  <div id="status" class="status"></div>
 </header>
+<nav id="tabs" class="tabs"></nav>
 <main id="app"><noscript>Нужен JavaScript. JavaScript қажет.</noscript></main>
-<footer id="foot"></footer>
+<footer><p id="tagline"></p><p id="foot"></p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script type="module" src="src/app.js"></script>
 </body>
 </html>
