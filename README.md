@@ -21,9 +21,9 @@ since the start of the year. It said students then bring in friends and classmat
 
 | Situation | What the student gets |
 |---|---|
-| Someone asks for a card, a code or a money transfer | What is being asked, the risk, and replies ready to send |
-| "I already agreed" | Steps chosen by what they did, and a message for the bank |
-| "My friend is involved" | How to help without joining in |
+| Someone asks for a card, a code or a money transfer | What is being asked, how it can hurt them, and replies ready to send |
+| "I already agreed" | What to do right now, steps chosen by what they did, and messages to back out and to contact the bank |
+| "My friend is involved" | How to help without joining in, and what to write |
 | Not sure | A checklist that rates the request |
 | Wants to practice | A short chat with a friend who keeps pushing |
 
@@ -43,9 +43,11 @@ Open http://localhost:8123. To run the tests:
 npm test
 ```
 
+The experimental API is optional, and the website does not use it. Start it with `npm run server`; see [docs/api.md](docs/api.md).
+
 ## How it is built
 
-Plain HTML, CSS and JavaScript modules, with no dependencies.
+Plain HTML, CSS and JavaScript modules, with no dependencies. The experimental API uses only Node.js modules.
 
 | File | Purpose |
 |---|---|
@@ -53,11 +55,12 @@ Plain HTML, CSS and JavaScript modules, with no dependencies.
 | [src/app.js](src/app.js) | Screens and navigation |
 | [src/content.js](src/content.js) | All text in both languages, and the practice chat |
 | [src/checker.js](src/checker.js) | Checklist and its risk rating |
+| [server](server) | Experimental API, not connected to the website |
 | [test](test) | Automated tests |
 
 ## Privacy
 
-There is no server of our own, no account and no analytics. Answers are not stored; only the chosen language is. The page's
+The website uses no server of our own, no account and no analytics. Answers are not stored; only the chosen language is. The page's
 security policy blocks scripts from sending data with web requests (`connect-src 'none'`).
 
 ## Limits

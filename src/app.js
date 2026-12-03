@@ -1,5 +1,5 @@
 import { SIGNS, rate } from './checker.js';
-import { UI, REQUESTS, DONE, STEPS, BANK_NOTE, LAW, LINKS, FRIEND, TRICKS, CHAT } from './content.js';
+import { UI, REQUESTS, DONE, NOW, stepsFor, CHANGED_MIND, BANK_NOTE, LAW, LINKS, FRIEND, FRIEND_SAYS, TRICKS, CHAT } from './content.js';
 
 let lang = 'ru';
 try { if (localStorage.getItem('lang') === 'kk') lang = 'kk'; } catch { /* storage blocked */ }
@@ -47,6 +47,7 @@ function copyBlock(text) {
 const pages = {
   '': () => [
     h('h1', { tabIndex: -1, className: 'hero' }, t(UI.homeTitle)),
+    h('p', { className: 'lead' }, t(UI.homeLead)),
     h('nav', { className: 'asks' }, REQUESTS.map((r) =>
       h('a', { href: '#/ask/' + r.id, className: 'ask' }, h('strong', {}, t(r.title)), h('mark', {}, t(r.quote))))),
     alreadyLink(),
@@ -62,7 +63,7 @@ const pages = {
     return page(t(r.title),
       h('p', {}, h('mark', {}, t(r.quote))),
       h('h2', {}, t(UI.what)), h('p', {}, t(r.what)),
-      h('h2', {}, t(UI.risk)), h('p', {}, t(r.risk)),
+      h('h2', {}, t(UI.risk)), h('p', {}, t(r.risk)), ...(r.law ? [h('p', { className: 'hint' }, t(r.law))] : []),
       h('h2', {}, t(UI.refuse)), ...r.replies.map((x) => copyBlock(t(x))),
       alreadyLink());
   },
@@ -92,17 +93,22 @@ const pages = {
     const show = () => {
       const picked = boxes.filter((b) => b.el.checked).map((b) => b.d.id);
       if (!picked.length) return out.replaceChildren(error(t(UI.planNone)));
-      const steps = STEPS.filter((s) => !s.when || s.when.some((w) => picked.includes(w)));
+      const onlyPromised = picked.length === 1 && picked[0] === 'promised';
+      const steps = stepsFor(picked);
       out.replaceChildren(
         h('h2', {}, t(UI.planResult)),
         h('ol', { className: 'plan' }, steps.map((s) => h('li', {}, t(s.text)))),
-        h('h2', {}, t(UI.bankNote)), copyBlock(t(BANK_NOTE)),
-        h('h2', {}, t(UI.law)), h('p', {}, t(LAW)),
+        ...(picked.includes('promised') ? [h('h2', {}, t(UI.alreadyRefuse)), copyBlock(t(CHANGED_MIND))] : []),
+        ...(picked.some((id) => id === 'card' || id === 'code') ? [h('h2', {}, t(UI.bankNote)), copyBlock(t(BANK_NOTE))] : []),
+        ...(onlyPromised ? [] : [h('h2', {}, t(UI.law)), h('p', {}, t(LAW))]),
         h('p', { className: 'hint' }, t(UI.source) + ': ', LINKS.flatMap(([name, href], i) =>
           [i ? ', ' : '', h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name)])));
       out.scrollIntoView({ block: 'start' });
     };
-    return page(t(UI.planTitle),
+    return page(t(UI.already),
+      h('h2', {}, t(UI.nowTitle)),
+      h('ul', { className: 'plan now' }, NOW.map((x) => h('li', {}, t(x)))),
+      h('h2', {}, t(UI.planTitle)),
       h('p', { className: 'hint' }, t(UI.planHint)),
       ...boxes.map((b) => h('label', { className: 'tick' }, b.el, t(b.d.text))),
       h('div', { className: 'actions' }, h('button', { type: 'button', onclick: show }, t(UI.planBtn))),
@@ -111,6 +117,7 @@ const pages = {
 
   friend: () => page(t(UI.friend),
     h('ol', { className: 'plan' }, FRIEND.map((x) => h('li', {}, t(x)))),
+    h('h2', {}, t(UI.friendSay)), ...FRIEND_SAYS.map((x) => copyBlock(t(x))),
     alreadyLink()),
 
   practice: () => {
