@@ -55,7 +55,7 @@ Evaluation context: ORTAQ 2026 submission (form answers in `submission/form-answ
 
 Binding:
 
-- **No server, no data out.** No accounts, no analytics. The browser stores only the chosen language and game progress (`arbalma_progress_v1` in localStorage, which the user can reset). The page CSP sets `connect-src 'none'` so scripts cannot send anything anywhere. Checklist and plan answers are never stored or sent.
+- **No server, no data out.** No accounts, no analytics. The browser stores only the chosen language, the index of the last opening-splash line, and game progress (`arbalma_progress_v1` in localStorage, which the user can reset). The page CSP sets `connect-src 'none'` so scripts cannot send anything anywhere. Checklist and plan answers are never stored or sent.
 - **Russian and Kazakh parity.** Every screen works fully in both languages. Neither is a second-class translation.
 - **Calm, non-shaming tone.** Never scare or blame the student, including one who already agreed. "You can still back out at any step" framing.
 
@@ -74,7 +74,7 @@ Undecided: real rollout to students, distribution channel, any pilot.
 - Name: **Arbalma** («Арбалма», Kazakh for roughly "don't let yourself be lured").
 - Tagline: «Не поддавайся. Подумай. Скажи «нет».» / «Арбалма. Ойлан. Жоқ де.»
 - Voice: direct, second person informal («ты» / «сен»), short sentences, calm.
-- Every page carries the disclaimer: a student prototype for ORTAQ 2026; it does not replace a bank, the police or a lawyer; call 102 or 112 if life is at risk.
+- The page footer with the tagline and the disclaimer (prototype; does not replace a bank, the police or a lawyer; 102 or 112) was removed at the owner's request (4 Dec 2026). The texts remain in `src/content.js` as `UI.tagline` and `UI.disclaimer`.
 
 ## Evidence on Hand
 

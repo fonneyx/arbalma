@@ -1,5 +1,5 @@
-import { G, BADGES } from '../data/game.js';
-import { h, t, icon, money, prop } from '../ui.js';
+import { G, BADGES } from '../data/game.js?v=16';
+import { h, t, icon, money, prop } from '../ui.js?v=16';
 
 export function renderStatus(el, st) {
   const span = st.next ? st.next.min - st.rank.min : 1;
@@ -20,14 +20,35 @@ export function renderStatus(el, st) {
   );
 }
 
-// Short notice for newly unlocked badges.
-export function toast(el, ids) {
+// Newly unlocked badges, one at a time: each glides in, holds, then glides out before the next.
+const queue = [];
+let busy = false;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+function next(el) {
+  const b = queue.shift();
+  if (!b) { busy = false; return; }
+  busy = true;
+  const item = h('a', { href: '#/badges', className: 'toast-item' },
+    h('span', { className: 'bi' }, icon(b.icon)),
+    h('span', {}, h('span', { className: 'label' }, t(G.badgeNew)), h('strong', {}, t(b.name)), h('span', { className: 'how' }, t(b.how))));
+  el.append(item);
+  const calm = reduce.matches;
+  requestAnimationFrame(() => requestAnimationFrame(() => item.classList.add('in')));
+  setTimeout(() => {
+    item.classList.remove('in');
+    item.classList.add('out');
+    setTimeout(() => { item.remove(); next(el); }, calm ? 0 : 520);
+  }, calm ? 2600 : 3200);
+}
+
+export function toast(el, ids, delay = 0) {
   for (const id of ids) {
     const b = BADGES.find((x) => x.id === id);
-    if (!b) continue;
-    const item = h('div', { className: 'toast-item' }, icon(b.icon), h('div', {}, h('span', { className: 'label' }, t(G.badgeNew)), h('strong', {}, t(b.name))));
-    el.append(item);
-    setTimeout(() => item.classList.add('out'), 3600);
-    setTimeout(() => item.remove(), 4200);
+    if (b) queue.push(b);
+  }
+  if (!busy && queue.length) {
+    busy = true;
+    setTimeout(() => next(el), delay);
   }
 }

@@ -154,3 +154,24 @@ test('store saves under the versioned key and survives blocked storage', () => {
   assert.deepEqual(b.get().read, ['vote']);
   b.reset();
 });
+
+test('every module import and the page use the same cache version', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const { sep } = await import('node:path');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const v = html.match(/src\/app\.js\?v=(\d+)/)[1];
+  assert.ok(html.includes(`style.css?v=${v}`), 'style.css version');
+  const dir = new URL('../src/', import.meta.url);
+  for (const f of await readdir(dir, { recursive: true })) {
+    if (!f.endsWith('.js')) continue;
+    const src = await readFile(new URL(f.split(sep).join('/'), dir), 'utf8');
+    for (const [, spec] of src.matchAll(/from '(\.[^']+)'/g)) assert.ok(spec.endsWith(`.js?v=${v}`), `${f}: ${spec}`);
+  }
+});
+
+test('intro line changes on every visit and survives junk in storage', async () => {
+  const { LINES, nextLine } = await import('../src/intro.js');
+  assert.equal(LINES.length, 3);
+  for (let i = 0; i < LINES.length; i += 1) assert.equal(nextLine(String(i)), (i + 1) % LINES.length);
+  for (const junk of [null, '', 'x', '-1', '9']) assert.ok(nextLine(junk) >= 0 && nextLine(junk) < LINES.length);
+});

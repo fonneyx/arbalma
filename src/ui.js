@@ -46,6 +46,7 @@ const PATHS = {
   globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z',
   lock: 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5',
+  medal: 'M8 2.5h8l-2.5 6.2h-3L8 2.5zM12 9.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 13l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z',
 };
 
 export function icon(name, label) {
@@ -73,5 +74,40 @@ export function leave() {
 // Sets a CSS custom property through the CSSOM (allowed by the page's style-src policy).
 export const prop = (el, name, value) => { el.style.setProperty(name, value); return el; };
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+// Bottom-up letters: each character rises into place, one after another.
+// Words stay unbroken; the whole text is kept as the accessible name. Child elements (icons, chips) are left as they are.
+export function riseLetters(el, delay = 0) {
+  if (!el || el.dataset.rise) return el;
+  el.dataset.rise = '1';
+  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
+  const texts = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+  const count = texts.reduce((n, x) => n + x.textContent.replace(/\s/g, '').length, 0);
+  const step = Math.max(14, Math.min(55, 650 / Math.max(1, count)));
+  let i = 0;
+  for (const node of texts) {
+    // One wrapper per text run, so flex headings see a single item that wraps like normal text.
+    const frag = document.createElement('span');
+    frag.className = 'rt';
+    for (const part of node.textContent.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) { frag.append(part); continue; }
+      const word = document.createElement('span');
+      word.className = 'rw';
+      word.setAttribute('aria-hidden', 'true');
+      for (const ch of part) {
+        const c = document.createElement('span');
+        c.className = 'rc';
+        c.textContent = ch;
+        c.style.setProperty('--d', Math.round(delay + i * step) + 'ms');
+        i += 1;
+        word.append(c);
+      }
+      frag.append(word);
+    }
+    node.replaceWith(frag);
+  }
+  return el;
+}
+
+const reduce = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 export const calm = () => reduce.matches;

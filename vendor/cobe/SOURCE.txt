@@ -1,0 +1,2 @@
+cobe 2.1.0 (MIT) by Shu Ding, https://github.com/shuding/cobe
+Copied unchanged from https://registry.npmjs.org/cobe/-/cobe-2.1.0.tgz (dist/index.esm.js).

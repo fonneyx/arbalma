@@ -1,9 +1,9 @@
-import { missionById } from '../data/missions.js';
-import { SCAMS } from '../data/scams.js';
-import { G, CAT_NAMES } from '../data/game.js';
-import { recordMission, missionXp } from '../state/progress.js';
-import { store } from '../state/store.js';
-import { h, t, icon, money, onLeave, prop, calm } from '../ui.js';
+import { missionById } from '../data/missions.js?v=16';
+import { SCAMS } from '../data/scams.js?v=16';
+import { G, CAT_NAMES } from '../data/game.js?v=16';
+import { recordMission, missionXp } from '../state/progress.js?v=16';
+import { store } from '../state/store.js?v=16';
+import { h, t, icon, money, onLeave, prop, calm, riseLetters } from '../ui.js?v=16';
 
 const initials = (name) => name.replace(/[«»"()·]/g, ' ').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
@@ -174,6 +174,7 @@ export function simulator(id) {
         entry ? h('a', { href: '#/base/' + entry.id, className: 'go' }, icon('book'), h('strong', {}, t(G.learnMore)), h('span', {}, t(entry.title))) : null,
         h('a', { href: '#/already', className: 'go help' }, icon('buoy'), h('strong', {}, t(G.realLife)), h('span', {}, t(G.realLifeSub)))),
     );
+    for (const el of after.querySelectorAll('h2')) riseLetters(el);
     after.querySelector('h2')?.focus({ preventScroll: true });
     later(() => after.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }), 50);
   }

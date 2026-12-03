@@ -1,8 +1,8 @@
-import { CARDS } from '../data/blitz.js';
-import { G, KIND_NAMES } from '../data/game.js';
-import { recordBlitz } from '../state/progress.js';
-import { store } from '../state/store.js';
-import { h, t, icon, onLeave, prop } from '../ui.js';
+import { CARDS } from '../data/blitz.js?v=16';
+import { G, KIND_NAMES } from '../data/game.js?v=16';
+import { recordBlitz } from '../state/progress.js?v=16';
+import { store } from '../state/store.js?v=16';
+import { h, t, icon, onLeave, prop, riseLetters } from '../ui.js?v=16';
 
 export const ROUND = 60;
 export const mult = (streak) => Math.min(3, streak + 1);
@@ -70,8 +70,8 @@ export function blitz() {
     const scoreNum = h('strong', { className: 'num' }, '0');
     const comboNum = h('strong', { className: 'num combo' }, 'x1');
     const slot = h('div', { className: 'slot' });
-    const scamBtn = h('button', { type: 'button', className: 'btn answer scam', onclick: () => answer(true) }, icon('x'), t(G.scam));
-    const fineBtn = h('button', { type: 'button', className: 'btn answer fine', onclick: () => answer(false) }, icon('check'), t(G.fine));
+    const scamBtn = h('button', { type: 'button', className: 'btn answer say-scam', onclick: () => answer(true) }, icon('x'), t(G.scam));
+    const fineBtn = h('button', { type: 'button', className: 'btn answer say-fine', onclick: () => answer(false) }, icon('check'), t(G.fine));
     const buttons = h('div', { className: 'answers' }, scamBtn, fineBtn);
 
     stage.replaceChildren(
@@ -155,6 +155,7 @@ export function blitz() {
         h('div', { className: 'actions' },
           h('button', { type: 'button', className: 'btn primary', onclick: play }, t(G.again)),
           h('a', { href: '#/base', className: 'btn' }, t(G.navBase)))));
+      riseLetters(stage.querySelector('h2'));
       stage.querySelector('h2').focus({ preventScroll: true });
     }
 
