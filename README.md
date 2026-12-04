@@ -10,16 +10,12 @@
 
 <p align="center">
   <a href="https://github.com/fonneyx/arbalma/actions/workflows/tests.yml"><img src="https://github.com/fonneyx/arbalma/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-  <img src="https://img.shields.io/badge/ORTAQ_2026-Digital_safety-c6f432?labelColor=16161b" alt="ORTAQ 2026, Digital safety track">
-  <img src="https://img.shields.io/badge/Русский_·_Қазақша-c6f432?labelColor=16161b" alt="Russian and Kazakh">
-  <img src="https://img.shields.io/badge/no_build_·_no_tracking-c6f432?labelColor=16161b" alt="No build step, no tracking">
 </p>
 
 <p align="center">
   <img src="docs/screens.png" alt="Four Arbalma screens in Russian: fraud figures for Kazakhstan, a fake bank security call, the scam-or-fine blitz, and the missions home">
 </p>
 
----
 
 ## Why
 
@@ -29,15 +25,25 @@ Bank memos and awareness campaigns tell students *what not to do*. **Arbalma let
 
 ## Features
 
-**🎯 Attack simulator.** Five branching chats in a messenger window: card rental for "crypto arbitrage", a Telegram account stolen through "vote for my niece", a fake marketplace job, a fake bank security call with "1414", and a fake buyer with a payment link. Typing indicators, bank notifications, fake payment pages and a reply timer (which can be switched off) make the pressure feel real. Every mission ends with a debrief of the red flags.
+### Attack simulator
 
-**📚 Scam base.** 11 searchable schemes covering dropping, phishing, social engineering, fake jobs and investments. Each one explains how the scheme works, its red flags and real consequences.
+Five branching chats in a messenger window: card rental for "crypto arbitrage", a Telegram account stolen through "vote for my niece", a fake marketplace job, a fake bank security call with "1414", and a fake buyer with a payment link. Typing indicators, bank notifications, fake payment pages and a reply timer (which can be switched off) make the pressure feel real. Every mission ends with a debrief of the red flags.
 
-**⚡ Blitz: scam or fine.** 60 seconds of quick cards (links, bank SMS, job offers, receipts, calls) with an x1–x3 combo. After each answer the clue that gives the scam away is highlighted.
+### Scam base
 
-**🏅 Progress.** Ranks from Новичок to Легенда Arbalma, XP, a virtual balance, a security index and 8 achievements. Losing costs virtual money; replaying and refusing earns it back.
+11 searchable schemes covering dropping, phishing, social engineering, fake jobs and investments. Each one explains how the scheme works, its red flags and real consequences.
 
-**🛟 Help.** Replies ready to send when someone asks for a card, a code or a transfer; a step-by-step plan for "I already agreed"; advice for helping a friend who is involved; a checklist that rates a request; and a practice chat with a friend who keeps pushing.
+### Blitz: scam or fine
+
+60 seconds of quick cards (links, bank SMS, job offers, receipts, calls) with an x1–x3 combo. After each answer the clue that gives the scam away is highlighted.
+
+### Progress
+
+Ranks from Новичок to Легенда Arbalma, XP, a virtual balance, a security index and 8 achievements. Losing costs virtual money; replaying and refusing earns it back.
+
+### Help
+
+Replies ready to send when someone asks for a card, a code or a transfer; a step-by-step plan for "I already agreed"; advice for helping a friend who is involved; a checklist that rates a request; and a practice chat with a friend who keeps pushing.
 
 The game never shames. Every debrief says you can still back out at any step, even after saying yes.
 
