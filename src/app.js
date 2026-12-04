@@ -1,25 +1,26 @@
-import { SIGNS, rate } from './checker.js';
-import { UI, REQUESTS, DONE, NOW, stepsFor, CHANGED_MIND, BANK_NOTE, LAW, LINKS, FRIEND, FRIEND_SAYS, TRICKS, CHAT } from './content.js';
+import { SIGNS, rate } from './checker.js?v=23';
+import { UI, REQUESTS, DONE, NOW, stepsFor, CHANGED_MIND, BANK_NOTE, LAW, LINKS, FRIEND, FRIEND_SAYS, TRICKS, CHAT } from './content.js?v=23';
+import { G } from './data/game.js?v=23';
+import { h, t, icon, getLang, setLang, leave, riseLetters } from './ui.js?v=23';
+import { stats } from './state/progress.js?v=23';
+import { store } from './state/store.js?v=23';
+import { renderStatus, toast } from './modules/status.js?v=23';
+import { dashboard } from './modules/dashboard.js?v=23';
+import { simulator } from './modules/simulator.js?v=23';
+import { base } from './modules/base.js?v=23';
+import { blitz } from './modules/blitz.js?v=23';
+import { badges } from './modules/badges.js?v=23';
+import { welcomeStats, welcomeTest } from './modules/welcome.js?v=23';
+import { playIntro } from './intro.js?v=23';
+import { startGlobe } from './globe.js?v=23';
 
-let lang = 'ru';
-try { if (localStorage.getItem('lang') === 'kk') lang = 'kk'; } catch { /* storage blocked */ }
-const t = (s) => s[lang];
 const root = document.getElementById('app');
+// Ticked boxes on «Я уже согласился»; kept in memory only, so they vanish when the tab closes.
+let planPicked = [];
 
-// Text always goes in as text nodes, never as HTML.
-function h(tag, props = {}, ...kids) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else if (k in el) el[k] = v;
-    else el.setAttribute(k, v);
-  }
-  el.append(...kids.flat());
-  return el;
-}
-
+// Help screens (the original Arbalma flows) go back to the help hub.
 const page = (title, ...kids) => [
-  h('a', { href: '#/', className: 'back' }, '← ' + t(UI.back)),
+  h('a', { href: '#/help', className: 'back' }, '← ' + t(UI.back)),
   h('h1', { tabIndex: -1 }, title),
   ...kids,
 ];
@@ -45,7 +46,15 @@ function copyBlock(text) {
 }
 
 const pages = {
-  '': () => [
+  '': () => dashboard(),
+  mission: (id) => simulator(id),
+  base: (id) => base(id),
+  blitz: () => blitz(),
+  badges: () => badges(),
+  start: () => welcomeStats(),
+  test: () => welcomeTest(),
+
+  help: () => [
     h('h1', { tabIndex: -1, className: 'hero' }, t(UI.homeTitle)),
     h('p', { className: 'lead' }, t(UI.homeLead)),
     h('nav', { className: 'asks' }, REQUESTS.map((r) =>
@@ -88,22 +97,13 @@ const pages = {
   },
 
   already: () => {
-    const boxes = DONE.map((d) => ({ d, el: h('input', { type: 'checkbox' }) }));
+    const boxes = DONE.map((d) => ({ d, el: h('input', { type: 'checkbox', checked: planPicked.includes(d.id) }) }));
     const out = h('section', { 'aria-live': 'polite' });
     const show = () => {
       const picked = boxes.filter((b) => b.el.checked).map((b) => b.d.id);
       if (!picked.length) return out.replaceChildren(error(t(UI.planNone)));
-      const onlyPromised = picked.length === 1 && picked[0] === 'promised';
-      const steps = stepsFor(picked);
-      out.replaceChildren(
-        h('h2', {}, t(UI.planResult)),
-        h('ol', { className: 'plan' }, steps.map((s) => h('li', {}, t(s.text)))),
-        ...(picked.includes('promised') ? [h('h2', {}, t(UI.alreadyRefuse)), copyBlock(t(CHANGED_MIND))] : []),
-        ...(picked.some((id) => id === 'card' || id === 'code') ? [h('h2', {}, t(UI.bankNote)), copyBlock(t(BANK_NOTE))] : []),
-        ...(onlyPromised ? [] : [h('h2', {}, t(UI.law)), h('p', {}, t(LAW))]),
-        h('p', { className: 'hint' }, t(UI.source) + ': ', LINKS.flatMap(([name, href], i) =>
-          [i ? ', ' : '', h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name)])));
-      out.scrollIntoView({ block: 'start' });
+      planPicked = picked;
+      location.hash = '#/plan';
     };
     return page(t(UI.already),
       h('h2', {}, t(UI.nowTitle)),
@@ -111,8 +111,25 @@ const pages = {
       h('h2', {}, t(UI.planTitle)),
       h('p', { className: 'hint' }, t(UI.planHint)),
       ...boxes.map((b) => h('label', { className: 'tick' }, b.el, t(b.d.text))),
-      h('div', { className: 'actions' }, h('button', { type: 'button', onclick: show }, t(UI.planBtn))),
+      h('div', { className: 'actions' }, h('button', { type: 'button', className: 'btn primary', onclick: show }, t(UI.planBtn))),
       out);
+  },
+
+  // The plan opens as its own page. The ticked answers live only in memory, never in the address or storage.
+  plan: () => {
+    const picked = planPicked;
+    if (!picked.length) { location.replace('#/already'); return []; }
+    const onlyPromised = picked.length === 1 && picked[0] === 'promised';
+    return [
+      h('a', { href: '#/already', className: 'back' }, '← ' + t(UI.back)),
+      h('h1', { tabIndex: -1 }, t(UI.planResult)),
+      h('ol', { className: 'plan' }, stepsFor(picked).map((x) => h('li', {}, t(x.text)))),
+      ...(picked.includes('promised') ? [h('h2', {}, t(UI.alreadyRefuse)), copyBlock(t(CHANGED_MIND))] : []),
+      ...(picked.some((id) => id === 'card' || id === 'code') ? [h('h2', {}, t(UI.bankNote)), copyBlock(t(BANK_NOTE))] : []),
+      ...(onlyPromised ? [] : [h('h2', {}, t(UI.law)), h('p', {}, t(LAW))]),
+      h('p', { className: 'hint' }, t(UI.source) + ': ', LINKS.flatMap(([name, href], i) =>
+        [i ? ', ' : '', h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, name)])),
+    ];
   },
 
   friend: () => page(t(UI.friend),
@@ -155,26 +172,80 @@ const pages = {
   },
 };
 
+// Which tab a route belongs to.
+const SECTION = { '': '', mission: '', base: 'base', blitz: 'blitz', badges: 'badges', start: null, test: null };
+const TABS = [['', 'grid', G.navHome], ['base', 'book', G.navBase], ['blitz', 'bolt', G.navBlitz], ['badges', 'medal', G.badges], ['help', 'buoy', G.navHelp]];
+
+// Fluid tabs: the links are built once, and a pill glides under the active one.
+let pill = null;
+function placePill(animate) {
+  const nav = document.getElementById('tabs');
+  const on = nav.querySelector('.tab[aria-current="page"]');
+  if (!pill) return;
+  pill.classList.toggle('still', !animate);
+  pill.hidden = !on;
+  if (!on) return;
+  pill.style.setProperty('--x', on.offsetLeft + 'px');
+  pill.style.setProperty('--y', on.offsetTop + 'px');
+  pill.style.setProperty('--w', on.offsetWidth + 'px');
+  pill.style.setProperty('--h', on.offsetHeight + 'px');
+}
+
+function renderTabs(current) {
+  const nav = document.getElementById('tabs');
+  nav.setAttribute('aria-label', t(G.navHome));
+  if (!pill) {
+    pill = h('span', { className: 'tab-pill', 'aria-hidden': 'true' });
+    nav.replaceChildren(pill, ...TABS.map(([id, ic]) => h('a', { href: '#/' + id, className: 'tab' }, icon(ic), h('span'))));
+    addEventListener('resize', () => placePill(false));
+    requestAnimationFrame(() => placePill(false));
+  }
+  const links = nav.querySelectorAll('.tab');
+  TABS.forEach(([id, , label], i) => {
+    links[i].querySelector('span').textContent = t(label);
+    if (id === current) links[i].setAttribute('aria-current', 'page');
+    else links[i].removeAttribute('aria-current');
+  });
+  placePill(true);
+}
+
 function render() {
+  leave();
   const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
-  document.documentElement.lang = lang;
-  const view = (Object.hasOwn(pages, name) ? pages[name] : pages[''])(arg);
+  const known = Object.hasOwn(pages, name);
+  document.documentElement.lang = getLang();
+  const view = (known ? pages[name] : pages[''])(arg);
   root.replaceChildren(...view);
-  document.getElementById('tagline').textContent = t(UI.tagline);
-  document.getElementById('foot').textContent = t(UI.disclaimer);
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  root.dataset.view = known ? name || 'home' : 'home';
+  for (const el of root.querySelectorAll('h1, h2')) riseLetters(el);
+  renderTabs(known ? (name in SECTION ? SECTION[name] : 'help') : '');
+  renderStatus(document.getElementById('status'), stats(store.get()));
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === getLang()));
 }
 
 for (const b of document.querySelectorAll('[data-lang]')) {
   b.addEventListener('click', () => {
-    lang = b.dataset.lang;
-    try { localStorage.setItem('lang', lang); } catch { /* storage blocked */ }
+    setLang(b.dataset.lang);
     render();
   });
 }
+
+store.subscribe((s, unlocked) => {
+  renderStatus(document.getElementById('status'), stats(s));
+  // After a mission the outcome shows first; badges follow it.
+  toast(document.getElementById('toast'), unlocked, root.dataset.view === 'mission' ? 900 : 200);
+});
+// A reset changes the dashboard itself, not just the status bar.
+const reset = store.reset;
+store.reset = () => { reset(); render(); };
 addEventListener('hashchange', () => {
   render();
   scrollTo(0, 0);
   root.querySelector('h1')?.focus({ preventScroll: true });
 });
+// Opening the site on its front page (no address, or #/) goes through the figures and the chat test first.
+// Inside the app the Missions tab still leads to #/ as before; this runs only on page load.
+if (/^#?\/?$/.test(location.hash)) history.replaceState(null, '', '#/start');
+startGlobe();
+playIntro();
 render();
