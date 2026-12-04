@@ -1,0 +1,28 @@
+name: Bug report
+description: Something on the site does not work or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page or mission
+      placeholder: "e.g. #/mission/call, or the blitz"
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "e.g. Android 15, Chrome 156"
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options: [Русский, Қазақша]

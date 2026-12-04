@@ -1,0 +1,24 @@
+name: Suggest a scheme
+description: A fraud or money-mule scheme that targets students and should be in Arbalma
+labels: [scheme]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove names, phone numbers, card numbers, codes and links to real people or accounts before posting.
+  - type: textarea
+    id: how
+    attributes:
+      label: How the scheme works
+      description: Who makes contact, through which app, what they ask for and how they pressure the student.
+    validations:
+      required: true
+  - type: textarea
+    id: flags
+    attributes:
+      label: Red flags
+      description: What gives the scam away.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A news article, bank warning or official notice, if there is one.

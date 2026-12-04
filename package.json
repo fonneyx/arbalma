@@ -3,8 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Helps students refuse requests for their card, code or account",
+  "description": "Training game that teaches students in Kazakhstan to spot fraud and refuse money-mule offers",
+  "homepage": "https://fonneyx.github.io/arbalma/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fonneyx/arbalma.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fonneyx/arbalma/issues"
+  },
+  "keywords": [
+    "fraud-prevention",
+    "money-mule",
+    "education",
+    "serious-game",
+    "kazakhstan"
+  ],
   "type": "module",
-  "engines": { "node": ">=24" },
-  "scripts": { "server": "node server/index.js", "test": "node --test" }
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "server": "node server/index.js",
+    "test": "node --test"
+  }
 }

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/fonneyx/arbalma/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Need help with a real case of fraud?
+    url: https://antifraud.kz/
+    about: Arbalma is a training game. In a real situation, call your bank using the number on your card.

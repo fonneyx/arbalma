@@ -57,6 +57,19 @@ Replies ready to send when someone asks for a card, a code or a transfer; a step
 
 The game never shames. Every debrief says you can still back out at any step, even after saying yes.
 
+### How a mission works
+
+```mermaid
+flowchart LR
+    A[Scammer writes or calls] --> B{Student replies}
+    B -->|refuses, checks with the bank| C[Safe ending]
+    B -->|hesitates| D[More pressure: timer, fake 1414, friend]
+    D --> B
+    B -->|gives card, code or money| E[Simulated loss]
+    C --> F[Debrief: red flags and rules, XP]
+    E --> F
+```
+
 ## Quick start
 
 No install, no build. You need Python to serve the files, and Node.js 24+ only for the tests.
@@ -107,6 +120,7 @@ Found a vulnerability? Please report it privately, as described in [SECURITY.md]
 | [src/intro.js](src/intro.js) · [src/globe.js](src/globe.js) | Opening splash and the dotted WebGL globe |
 | [test](test) | Automated tests (`node --test`) |
 | [server](server) | Experimental API, not used by the website ([docs/api.md](docs/api.md)) |
+| [docs](docs) | Product brief, design system, API contract, screenshots |
 
 Browsers cache the modules, so `index.html` and every import carry a version (`?v=29`). Raise it everywhere after changing `src/` or `style.css`; a test fails if the versions do not match.
 
@@ -132,7 +146,7 @@ Fonts: Inter, Onest and Unbounded (SIL Open Font License), self-hosted in [fonts
 
 Built for [ORTAQ 2026 — Территория ответственности](https://ortaq.aues-promo.kz/) (Digital safety track) by [@fonneyx](https://github.com/fonneyx) and [@auezzhumagaliev](https://github.com/auezzhumagaliev).
 
-Found a mistake or have an idea? [Open an issue](https://github.com/fonneyx/arbalma/issues).
+Found a mistake, or know a scheme we should add? [Open an issue](https://github.com/fonneyx/arbalma/issues/new/choose) or read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
