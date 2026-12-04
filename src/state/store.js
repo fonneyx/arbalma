@@ -1,4 +1,4 @@
-import { createStore } from './progress.js?v=19';
+import { createStore } from './progress.js?v=20';
 
 let storage = null;
 try { storage = window.localStorage; } catch { /* storage blocked: progress lasts until the tab closes */ }

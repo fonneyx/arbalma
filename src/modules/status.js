@@ -1,5 +1,5 @@
-import { G, BADGES } from '../data/game.js?v=19';
-import { h, t, icon, money, prop } from '../ui.js?v=19';
+import { G, BADGES } from '../data/game.js?v=20';
+import { h, t, icon, money, prop } from '../ui.js?v=20';
 
 export function renderStatus(el, st) {
   const span = st.next ? st.next.min - st.rank.min : 1;
