@@ -1,8 +1,8 @@
-import { MISSIONS } from '../data/missions.js?v=23';
-import { G, CAT_NAMES, LEVELS, BADGES } from '../data/game.js?v=23';
-import { stats, missionXp } from '../state/progress.js?v=23';
-import { store } from '../state/store.js?v=23';
-import { h, t, icon } from '../ui.js?v=23';
+import { MISSIONS } from '../data/missions.js?v=28';
+import { G, CAT_NAMES, LEVELS, BADGES } from '../data/game.js?v=28';
+import { stats, missionXp } from '../state/progress.js?v=28';
+import { store } from '../state/store.js?v=28';
+import { h, t, icon } from '../ui.js?v=28';
 
 const CAT_ICON = { drop: 'card', phish: 'link', social: 'phone', job: 'grid', invest: 'bolt' };
 

@@ -1,6 +1,7 @@
 // Opening splash: logo, then the ARBALMA wordmark, then one line rising from below.
-// The line changes on every visit. It closes on its own, or on a tap, click or key press.
-import { riseLetters } from './ui.js?v=23';
+// It plays on a device's first visit only; later visits go straight to the page.
+// It closes on its own, or on a tap, click or key press.
+import { riseLetters } from './ui.js?v=28';
 
 export const LINES = ['Tek özıñe sen', 'eşkımge senbe.', 'aldanyp qalma'];
 const KEY = 'introLine';
@@ -16,13 +17,15 @@ export function playIntro() {
   if (!el) return;
   let last = null;
   try { last = localStorage.getItem(KEY); } catch { /* storage blocked */ }
+  const root = document.documentElement;
+  // Seen before on this device: no splash, so a demo reload or a return visit starts at once.
+  if (last !== null) { root.classList.remove('intro-on'); el.remove(); return; }
   const i = nextLine(last);
   try { localStorage.setItem(KEY, String(i)); } catch { /* storage blocked */ }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const line = document.getElementById('intro-line');
   if (line) { line.textContent = LINES[i]; riseLetters(line, reduce ? 0 : 2500); }
   riseLetters(el.querySelector('.intro-word'), reduce ? 0 : 1650);
-  const root = document.documentElement;
   root.classList.add('intro-on');
   let done = false;
   let timer = 0;

@@ -95,7 +95,7 @@ button, .btn { --face: var(--raise2); --edge: #1f1f27; font: inherit; font-weigh
 button:hover, .btn:hover { filter: brightness(1.1); }
 button:active, .btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--edge); }
 button:disabled { opacity: .5; color: var(--caption); cursor: default; filter: none; transform: translateY(4px); box-shadow: none; }
-.btn, .actions button, .answer, .blitz-idle button { text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; }
+.btn, .actions button, .answer, .blitz-idle button { font-size: .95rem; }
 .primary { --face: var(--volt); --edge: #86b21a; color: var(--volt-ink); }
 button.plain { --face: var(--card); --edge: #1a1a21; }
 button.small { min-height: 36px; padding: .35rem .8rem; font-size: .88rem; }
@@ -195,6 +195,7 @@ button.small { min-height: 36px; padding: .35rem .8rem; font-size: .88rem; }
 .pick:hover { filter: none; --face: #42424e; }
 .clock { position: relative; display: flex; align-items: center; gap: .45rem; margin-bottom: .55rem; font-size: .9rem; color: var(--soft); }
 .clock[hidden] { display: none; }
+.clock .clock-off { --face: var(--card); --edge: #1a1a21; margin: 0 0 3px auto; min-height: 32px; padding: .2rem .75rem; border-radius: 10px; font-size: .8rem; color: var(--soft); }
 .clock .drain { position: absolute; left: 0; right: 0; bottom: -.3rem; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .07); overflow: hidden; }
 .clock .drain::after { content: ""; display: block; height: 100%; width: var(--p, 100%); background: var(--volt); transition: width .2s linear; }
 .clock.hot { color: var(--stop); }

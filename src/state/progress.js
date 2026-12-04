@@ -1,9 +1,9 @@
 // Progress lives only in this browser (localStorage). Nothing is sent anywhere.
 // Everything shown (XP, rank, balance, index, badges) is derived from this small record,
 // so a broken or old record can be repaired by dropping the bad parts.
-import { MISSIONS } from '../data/missions.js?v=23';
-import { SCAMS } from '../data/scams.js?v=23';
-import { RANKS, BADGES } from '../data/game.js?v=23';
+import { MISSIONS } from '../data/missions.js?v=28';
+import { SCAMS } from '../data/scams.js?v=28';
+import { RANKS, BADGES } from '../data/game.js?v=28';
 
 export const KEY = 'arbalma_progress_v1';
 export const START_BALANCE = 100000;

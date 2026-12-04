@@ -1,9 +1,9 @@
-import { missionById } from '../data/missions.js?v=23';
-import { SCAMS } from '../data/scams.js?v=23';
-import { G, CAT_NAMES } from '../data/game.js?v=23';
-import { recordMission, missionXp } from '../state/progress.js?v=23';
-import { store } from '../state/store.js?v=23';
-import { h, t, icon, money, onLeave, prop, calm, riseLetters } from '../ui.js?v=23';
+import { missionById } from '../data/missions.js?v=28';
+import { SCAMS } from '../data/scams.js?v=28';
+import { G, CAT_NAMES } from '../data/game.js?v=28';
+import { recordMission, missionXp } from '../state/progress.js?v=28';
+import { store } from '../state/store.js?v=28';
+import { h, t, icon, money, onLeave, prop, calm, riseLetters } from '../ui.js?v=28';
 
 const initials = (name) => name.replace(/[«»"()·]/g, ' ').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
@@ -79,7 +79,14 @@ export function simulator(id) {
     const end = Date.now() + total;
     const num = h('strong', { className: 'num' });
     const bar = h('span', { className: 'drain' });
-    clock.replaceChildren(icon('clock'), h('span', {}, t(G.replyIn), ' ', num, ' ', t(G.sec)), bar);
+    // WCAG 2.2.1: the pressure is part of the lesson, but anyone can switch it off.
+    const off = h('button', { type: 'button', className: 'clock-off', onclick: () => {
+      stopClock();
+      clock.hidden = true;
+      if (!warned) { warned = true; add(h('p', { className: 'note' }, t(G.timeoutNote))); }
+      choices.querySelector('button')?.focus({ preventScroll: true });
+    } }, t(G.noTimer));
+    clock.replaceChildren(icon('clock'), h('span', {}, t(G.replyIn), ' ', num, ' ', t(G.sec)), off, bar);
     clock.hidden = false;
     const draw = () => {
       const left = Math.max(0, end - Date.now());
