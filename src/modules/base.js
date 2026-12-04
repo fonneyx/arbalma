@@ -1,9 +1,9 @@
-import { SCAMS } from '../data/scams.js?v=28';
-import { CATEGORIES, missionById } from '../data/missions.js?v=28';
-import { G, CAT_NAMES } from '../data/game.js?v=28';
-import { recordRead, READ_XP } from '../state/progress.js?v=28';
-import { store } from '../state/store.js?v=28';
-import { h, t, icon } from '../ui.js?v=28';
+import { SCAMS } from '../data/scams.js?v=29';
+import { CATEGORIES, missionById } from '../data/missions.js?v=29';
+import { G, CAT_NAMES } from '../data/game.js?v=29';
+import { recordRead, READ_XP } from '../state/progress.js?v=29';
+import { store } from '../state/store.js?v=29';
+import { h, t, icon } from '../ui.js?v=29';
 
 const text = (e) => [e.title, e.essence, e.result, ...e.flags].map((x) => t(x)).join(' ').toLowerCase();
 

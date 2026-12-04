@@ -1,7 +1,7 @@
 // The two screens a visitor sees after the splash: real figures, then a full-screen chat with a "recruiter".
 // Answers live only in memory; nothing about the test is saved.
-import { WELCOME as W, FACTS, TEST, LAST_REPLY, VERDICTS, verdictFor } from '../data/welcome.js?v=28';
-import { h, t, icon, onLeave, calm, riseLetters } from '../ui.js?v=28';
+import { WELCOME as W, FACTS, TEST, LAST_REPLY, VERDICTS, verdictFor } from '../data/welcome.js?v=29';
+import { h, t, icon, onLeave, calm, riseLetters } from '../ui.js?v=29';
 
 const fmt = (n) => new Intl.NumberFormat('ru').format(n);
 

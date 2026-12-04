@@ -380,9 +380,9 @@ html:lang(kk) .outcome h2 { font-size: 1.35rem; }
 
 /* Opening splash: logo, then the wordmark, then three lines rising from below. One authored moment. */
 html.intro-on { overflow: hidden; }
-.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; padding: 2rem; background: transparent; cursor: pointer; transition: opacity .6s var(--ease), visibility .6s; }
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; padding: 2rem; background: transparent; cursor: pointer; transition: opacity .45s var(--ease), visibility .6s; }
 .intro.out { opacity: 0; visibility: hidden; }
-.intro-mark { width: clamp(7rem, 32vw, 10rem); height: auto; animation: intro-mark 1s var(--ease) .9s both; }
+.intro-mark { width: clamp(7rem, 32vw, 10rem); height: auto; animation: intro-mark .5s var(--ease) .05s both; }
 .intro-word { margin: 1rem 0 0; font: 800 clamp(2.1rem, 10.5vw, 3.6rem)/1 "Unbounded", "Segoe UI", system-ui, sans-serif; letter-spacing: .03em; color: var(--ink); }
 .intro-line { margin: 1.5rem 0 0; overflow: hidden; text-align: center; }
 .intro-line span#intro-line { display: inline-block; font: 600 clamp(1.1rem, 5vw, 1.45rem)/1.4 var(--text); color: var(--volt); }
@@ -395,13 +395,13 @@ html.intro-on { overflow: hidden; }
 
 /* Globe: opens the splash on its own, dims when the logo arrives, then recedes behind the page and keeps turning. */
 .globe { position: fixed; z-index: -1; left: 50%; top: 50%; width: min(150vmin, 64rem); aspect-ratio: 1; translate: -50% -38%; opacity: .2; pointer-events: none; transition: opacity 1.4s var(--ease), width 1.4s var(--ease), translate 1.4s var(--ease); }
-html.intro-on .globe { width: min(88vmin, 34rem); translate: -50% -50%; opacity: .5; animation: globe-in 1.8s var(--ease) both; }
+html.intro-on .globe { width: min(88vmin, 34rem); translate: -50% -50%; opacity: .5; animation: globe-in 1.1s var(--ease) both; }
 @keyframes globe-in { 0% { opacity: 0; scale: .85; } 45% { opacity: 1; scale: 1; } 100% { opacity: .5; scale: 1; } }
 /* The page waits under the splash and fades in as it closes. */
-html.intro-on .top, html.intro-on .tabs, html.intro-on main { opacity: 0; animation: page-fallback 0s 6.5s forwards; }
+html.intro-on .top, html.intro-on .tabs, html.intro-on main { opacity: 0; animation: page-fallback 0s 4s forwards; }
 /* Safety net: if the script never runs, the page still appears. */
 @keyframes page-fallback { to { opacity: 1; } }
-html.intro-on .intro { animation: intro-fallback .5s 6.5s forwards; }
+html.intro-on .intro { animation: intro-fallback .5s 4s forwards; }
 @keyframes intro-fallback { to { opacity: 0; visibility: hidden; } }
 .top, .tabs, main { transition: opacity .8s var(--ease); }
 /* With the floating tab bar on wide screens, the messenger ends above it. */

@@ -122,7 +122,7 @@ Third-party parts: [cobe](https://github.com/shuding/cobe) 2.1.0 (MIT) for the g
 [vendor/cobe](vendor/cobe), and the Inter, Onest and Unbounded fonts (SIL Open Font License), self-hosted in
 [fonts](fonts).
 
-Browsers cache the JavaScript modules, so `index.html` and every module import carry a version (`?v=28`). After changing
+Browsers cache the JavaScript modules, so `index.html` and every module import carry a version (`?v=29`). After changing
 anything in `src/` or `style.css`, raise the number everywhere; a test fails if the versions do not match.
 
 ## Privacy and security

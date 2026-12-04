@@ -1,18 +1,18 @@
-import { SIGNS, rate } from './checker.js?v=28';
-import { UI, REQUESTS, DONE, NOW, stepsFor, CHANGED_MIND, BANK_NOTE, LAW, LINKS, FRIEND, FRIEND_SAYS, TRICKS, CHAT } from './content.js?v=28';
-import { G } from './data/game.js?v=28';
-import { h, t, icon, getLang, setLang, leave, riseLetters } from './ui.js?v=28';
-import { stats } from './state/progress.js?v=28';
-import { store } from './state/store.js?v=28';
-import { renderStatus, toast } from './modules/status.js?v=28';
-import { dashboard } from './modules/dashboard.js?v=28';
-import { simulator } from './modules/simulator.js?v=28';
-import { base } from './modules/base.js?v=28';
-import { blitz } from './modules/blitz.js?v=28';
-import { badges } from './modules/badges.js?v=28';
-import { welcomeStats, welcomeTest } from './modules/welcome.js?v=28';
-import { playIntro } from './intro.js?v=28';
-import { startGlobe } from './globe.js?v=28';
+import { SIGNS, rate } from './checker.js?v=29';
+import { UI, REQUESTS, DONE, NOW, stepsFor, CHANGED_MIND, BANK_NOTE, LAW, LINKS, FRIEND, FRIEND_SAYS, TRICKS, CHAT } from './content.js?v=29';
+import { G } from './data/game.js?v=29';
+import { h, t, icon, getLang, setLang, leave, riseLetters } from './ui.js?v=29';
+import { stats } from './state/progress.js?v=29';
+import { store } from './state/store.js?v=29';
+import { renderStatus, toast } from './modules/status.js?v=29';
+import { dashboard } from './modules/dashboard.js?v=29';
+import { simulator } from './modules/simulator.js?v=29';
+import { base } from './modules/base.js?v=29';
+import { blitz } from './modules/blitz.js?v=29';
+import { badges } from './modules/badges.js?v=29';
+import { welcomeStats, welcomeTest } from './modules/welcome.js?v=29';
+import { playIntro } from './intro.js?v=29';
+import { startGlobe } from './globe.js?v=29';
 
 const root = document.getElementById('app');
 // Ticked boxes on «Я уже согласился»; kept in memory only, so they vanish when the tab closes.

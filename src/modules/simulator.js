@@ -1,9 +1,9 @@
-import { missionById } from '../data/missions.js?v=28';
-import { SCAMS } from '../data/scams.js?v=28';
-import { G, CAT_NAMES } from '../data/game.js?v=28';
-import { recordMission, missionXp } from '../state/progress.js?v=28';
-import { store } from '../state/store.js?v=28';
-import { h, t, icon, money, onLeave, prop, calm, riseLetters } from '../ui.js?v=28';
+import { missionById } from '../data/missions.js?v=29';
+import { SCAMS } from '../data/scams.js?v=29';
+import { G, CAT_NAMES } from '../data/game.js?v=29';
+import { recordMission, missionXp } from '../state/progress.js?v=29';
+import { store } from '../state/store.js?v=29';
+import { h, t, icon, money, onLeave, prop, calm, riseLetters } from '../ui.js?v=29';
 
 const initials = (name) => name.replace(/[«»"()·]/g, ' ').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
