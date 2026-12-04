@@ -19,6 +19,14 @@
 </p>
 
 
+## Demo
+
+<p align="center">
+  <img src="docs/demo.gif" width="320" alt="Recording of the fake bank security call mission: the student answers, panics, reads out the SMS code, transfers the money and sees the debrief showing a loss of 80,000 tenge">
+</p>
+
+<p align="center">The fake bank security call mission, played the wrong way on purpose: answer the call, panic, read out the SMS code, move the money to a "safe account", then see the debrief.</p>
+
 ## Why
 
 A **dropper** lets criminals move stolen money through their own bank account, often for a small fee. In 2026 Kazakhstan's Financial Monitoring Agency reported [1,073 cases and more than 13,000 student cards](https://www.zakon.kz/obshestvo/6534839-predlagayut-voznagrazhdenie-do-50-tys-tenge-v-afm-rasskazali-kak-studentov-vovlekayut-v-dropperstvo.html) pulled into these schemes, with offers of up to 50,000 ₸. Students then recruit friends and classmates, so the hardest "no" is often to someone you know. Handing over your card or account can bring criminal liability under [article 232-1 of the Criminal Code](https://adilet.zan.kz/rus/docs/K1400000226).
