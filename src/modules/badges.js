@@ -1,6 +1,6 @@
-import { G, BADGES } from '../data/game.js?v=21';
-import { store } from '../state/store.js?v=21';
-import { h, t, icon, prop } from '../ui.js?v=21';
+import { G, BADGES } from '../data/game.js?v=22';
+import { store } from '../state/store.js?v=22';
+import { h, t, icon, prop } from '../ui.js?v=22';
 
 const card = (b, on) => h('li', { className: on ? 'on' : 'off' },
   h('span', { className: 'bi' }, icon(on ? b.icon : 'lock')),

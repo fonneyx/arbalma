@@ -13,8 +13,6 @@ export const WELCOME = {
     { name: { ru: 'АФМ через zakon.kz, октябрь 2026', kk: 'ҚМА, zakon.kz, 2026 ж. қазан' }, href: 'https://www.zakon.kz/obshestvo/6534839-predlagayut-voznagrazhdenie-do-50-tys-tenge-v-afm-rasskazali-kak-studentov-vovlekayut-v-dropperstvo.html' },
   ],
   start: { ru: 'Начать сейчас', kk: 'Қазір бастау' },
-  startHint: { ru: 'Проверь себя: 3 ответа в чате с мошенником', kk: 'Өзіңді тексер: алаяқпен чатта 3 жауап' },
-  skip: { ru: 'Сразу к миссиям', kk: 'Бірден миссияларға' },
 
   contact: { ru: 'Алина · подработка', kk: 'Алина · қосымша жұмыс' },
   online: { ru: 'в сети', kk: 'желіде' },

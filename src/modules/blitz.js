@@ -1,8 +1,8 @@
-import { CARDS } from '../data/blitz.js?v=21';
-import { G, KIND_NAMES } from '../data/game.js?v=21';
-import { recordBlitz } from '../state/progress.js?v=21';
-import { store } from '../state/store.js?v=21';
-import { h, t, icon, onLeave, prop, riseLetters } from '../ui.js?v=21';
+import { CARDS } from '../data/blitz.js?v=22';
+import { G, KIND_NAMES } from '../data/game.js?v=22';
+import { recordBlitz } from '../state/progress.js?v=22';
+import { store } from '../state/store.js?v=22';
+import { h, t, icon, onLeave, prop, riseLetters } from '../ui.js?v=22';
 
 export const ROUND = 60;
 export const mult = (streak) => Math.min(3, streak + 1);

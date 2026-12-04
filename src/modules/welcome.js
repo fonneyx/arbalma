@@ -1,7 +1,7 @@
 // The two screens a visitor sees after the splash: real figures, then a full-screen chat with a "recruiter".
 // Answers live only in memory; nothing about the test is saved.
-import { WELCOME as W, FACTS, TEST, LAST_REPLY, VERDICTS, verdictFor } from '../data/welcome.js?v=21';
-import { h, t, icon, onLeave, calm, riseLetters } from '../ui.js?v=21';
+import { WELCOME as W, FACTS, TEST, LAST_REPLY, VERDICTS, verdictFor } from '../data/welcome.js?v=22';
+import { h, t, icon, onLeave, calm, riseLetters } from '../ui.js?v=22';
 
 const fmt = (n) => new Intl.NumberFormat('ru').format(n);
 
@@ -33,9 +33,7 @@ export function welcomeStats() {
     h('p', { className: 'hint sources' }, t(W.sourcesLabel) + ': ', W.sources.flatMap((s, i) =>
       [i ? '; ' : '', h('a', { href: s.href, target: '_blank', rel: 'noopener noreferrer' }, t(s.name))])),
     h('div', { className: 'welcome-go' },
-      h('a', { href: '#/test', className: 'btn primary big' }, t(W.start), icon('arrow')),
-      h('p', { className: 'hint' }, t(W.startHint)),
-      h('a', { href: '#/', className: 'skip-link' }, t(W.skip))),
+      h('a', { href: '#/test', className: 'btn primary big' }, t(W.start), icon('arrow'))),
   ];
 }
 
