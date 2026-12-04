@@ -1,6 +1,6 @@
 // Opening splash: logo, then the ARBALMA wordmark, then one line rising from below.
 // The line changes on every visit. It closes on its own, or on a tap, click or key press.
-import { riseLetters } from './ui.js?v=22';
+import { riseLetters } from './ui.js?v=23';
 
 export const LINES = ['Tek özıñe sen', 'eşkımge senbe.', 'aldanyp qalma'];
 const KEY = 'introLine';

@@ -1,9 +1,54 @@
 // The two screens a visitor sees after the splash: real figures, then a full-screen chat with a "recruiter".
 // Answers live only in memory; nothing about the test is saved.
-import { WELCOME as W, FACTS, TEST, LAST_REPLY, VERDICTS, verdictFor } from '../data/welcome.js?v=22';
-import { h, t, icon, onLeave, calm, riseLetters } from '../ui.js?v=22';
+import { WELCOME as W, FACTS, TEST, LAST_REPLY, VERDICTS, verdictFor } from '../data/welcome.js?v=23';
+import { h, t, icon, onLeave, calm, riseLetters } from '../ui.js?v=23';
 
 const fmt = (n) => new Intl.NumberFormat('ru').format(n);
+
+// Counter (after Animata's text/counter): the number is pulled from 0 to its target by a spring
+// (stiffness 80, damping 60, mass 1, as in motion's useSpring). It starts once the figure is on screen
+// and the splash has closed, after `delay` ms. Returns a stop function.
+function countUp(el, target, format, delay) {
+  let raf = 0;
+  let timer = 0;
+  let io = null;
+  let mo = null;
+  const k = 80;
+  const c = 60;
+  const run = () => {
+    let x = 0;
+    let v = 0;
+    let last = performance.now();
+    const frame = (now) => {
+      // Small fixed steps keep this heavily damped spring stable at any frame rate.
+      for (let left = Math.min(64, now - last) / 1000; left > 0; left -= 0.002) {
+        const dt = Math.min(0.002, left);
+        v += (-k * (x - target) - c * v) * dt;
+        x += v * dt;
+      }
+      last = now;
+      if (Math.abs(target - x) < 0.5 && Math.abs(v) < 0.5) { el.textContent = format(target); return; }
+      el.textContent = format(Math.round(x));
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  };
+  const ready = () => {
+    io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      timer = setTimeout(run, delay);
+    });
+    io.observe(el);
+  };
+  // While the splash is up the figures are hidden under it, so wait for it to close.
+  const root = document.documentElement;
+  if (root.classList.contains('intro-on')) {
+    mo = new MutationObserver(() => { if (!root.classList.contains('intro-on')) { mo.disconnect(); ready(); } });
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+  } else ready();
+  return () => { cancelAnimationFrame(raf); clearTimeout(timer); io?.disconnect(); mo?.disconnect(); };
+}
 
 export function welcomeStats() {
   const nums = [];
@@ -14,16 +59,8 @@ export function welcomeStats() {
   });
 
   if (!calm()) {
-    let raf = 0;
-    const start = performance.now() + 250;
-    const tick = (now) => {
-      const p = Math.min(1, Math.max(0, (now - start) / 1300));
-      const e = 1 - Math.pow(1 - p, 3);
-      for (const [el, f] of nums) el.textContent = fmt(Math.round(f.value * e)) + (f.suffix ?? '');
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    onLeave(() => cancelAnimationFrame(raf));
+    const stops = nums.map(([el, f], i) => countUp(el, f.value, (x) => fmt(x) + (f.suffix ?? ''), 150 + i * 150));
+    onLeave(() => stops.forEach((stop) => stop()));
   }
 
   return [

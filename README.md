@@ -85,7 +85,7 @@ Plain HTML, CSS and JavaScript modules, with no build step and no package instal
 | [src/content.js](src/content.js) | Text of the help screens, and the practice chat |
 | [src/checker.js](src/checker.js) | Checklist and its risk rating |
 
-Browsers cache the JavaScript modules, so every module import and `index.html` carry a version (`?v=22`). After changing
+Browsers cache the JavaScript modules, so every module import and `index.html` carry a version (`?v=23`). After changing
 anything in `src/` or `style.css`, raise the number everywhere; a test fails if the versions do not match.
 | [server](server) | Experimental API, not connected to the website |
 | [test](test) | Automated tests |
