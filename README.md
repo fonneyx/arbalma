@@ -8,6 +8,8 @@
 
 <p align="center">A training game that teaches students in Kazakhstan to spot fraud and money muling, and to say no when someone asks for their bank card, SMS code or account.</p>
 
+<p align="center"><a href="https://fonneyx.github.io/arbalma/"><b>Open the live demo</b></a> · works on any phone, no sign-up</p>
+
 <p align="center">
   <a href="https://github.com/fonneyx/arbalma/actions/workflows/tests.yml"><img src="https://github.com/fonneyx/arbalma/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
 </p>
@@ -123,3 +125,7 @@ Fonts: Inter, Onest and Unbounded (SIL Open Font License), self-hosted in [fonts
 Built for [ORTAQ 2026 — Территория ответственности](https://ortaq.aues-promo.kz/) (Digital safety track) by [@fonneyx](https://github.com/fonneyx) and [@auezzhumagaliev](https://github.com/auezzhumagaliev).
 
 Found a mistake or have an idea? [Open an issue](https://github.com/fonneyx/arbalma/issues).
+
+## License
+
+[MIT](LICENSE). Fonts are under the SIL Open Font License; [cobe](vendor/cobe/LICENSE) is under MIT.

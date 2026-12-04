@@ -2,6 +2,7 @@
   "name": "arbalma",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Helps students refuse requests for their card, code or account",
   "type": "module",
   "engines": { "node": ">=24" },
