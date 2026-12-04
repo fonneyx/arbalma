@@ -1,17 +1,18 @@
-import { SIGNS, rate } from './checker.js?v=16';
-import { UI, REQUESTS, DONE, NOW, stepsFor, CHANGED_MIND, BANK_NOTE, LAW, LINKS, FRIEND, FRIEND_SAYS, TRICKS, CHAT } from './content.js?v=16';
-import { G } from './data/game.js?v=16';
-import { h, t, icon, getLang, setLang, leave, riseLetters } from './ui.js?v=16';
-import { stats } from './state/progress.js?v=16';
-import { store } from './state/store.js?v=16';
-import { renderStatus, toast } from './modules/status.js?v=16';
-import { dashboard } from './modules/dashboard.js?v=16';
-import { simulator } from './modules/simulator.js?v=16';
-import { base } from './modules/base.js?v=16';
-import { blitz } from './modules/blitz.js?v=16';
-import { badges } from './modules/badges.js?v=16';
-import { playIntro } from './intro.js?v=16';
-import { startGlobe } from './globe.js?v=16';
+import { SIGNS, rate } from './checker.js?v=19';
+import { UI, REQUESTS, DONE, NOW, stepsFor, CHANGED_MIND, BANK_NOTE, LAW, LINKS, FRIEND, FRIEND_SAYS, TRICKS, CHAT } from './content.js?v=19';
+import { G } from './data/game.js?v=19';
+import { h, t, icon, getLang, setLang, leave, riseLetters } from './ui.js?v=19';
+import { stats } from './state/progress.js?v=19';
+import { store } from './state/store.js?v=19';
+import { renderStatus, toast } from './modules/status.js?v=19';
+import { dashboard } from './modules/dashboard.js?v=19';
+import { simulator } from './modules/simulator.js?v=19';
+import { base } from './modules/base.js?v=19';
+import { blitz } from './modules/blitz.js?v=19';
+import { badges } from './modules/badges.js?v=19';
+import { welcomeStats, welcomeTest } from './modules/welcome.js?v=19';
+import { playIntro } from './intro.js?v=19';
+import { startGlobe } from './globe.js?v=19';
 
 const root = document.getElementById('app');
 // Ticked boxes on «Я уже согласился»; kept in memory only, so they vanish when the tab closes.
@@ -50,6 +51,8 @@ const pages = {
   base: (id) => base(id),
   blitz: () => blitz(),
   badges: () => badges(),
+  start: () => welcomeStats(),
+  test: () => welcomeTest(),
 
   help: () => [
     h('h1', { tabIndex: -1, className: 'hero' }, t(UI.homeTitle)),
@@ -170,7 +173,7 @@ const pages = {
 };
 
 // Which tab a route belongs to.
-const SECTION = { '': '', mission: '', base: 'base', blitz: 'blitz', badges: 'badges' };
+const SECTION = { '': '', mission: '', base: 'base', blitz: 'blitz', badges: 'badges', start: null, test: null };
 const TABS = [['', 'grid', G.navHome], ['base', 'book', G.navBase], ['blitz', 'bolt', G.navBlitz], ['badges', 'medal', G.badges], ['help', 'buoy', G.navHelp]];
 
 // Fluid tabs: the links are built once, and a pill glides under the active one.
@@ -215,7 +218,7 @@ function render() {
   root.replaceChildren(...view);
   root.dataset.view = known ? name || 'home' : 'home';
   for (const el of root.querySelectorAll('h1, h2')) riseLetters(el);
-  renderTabs(known ? (SECTION[name] ?? 'help') : '');
+  renderTabs(known ? (name in SECTION ? SECTION[name] : 'help') : '');
   renderStatus(document.getElementById('status'), stats(store.get()));
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === getLang()));
 }
@@ -240,6 +243,8 @@ addEventListener('hashchange', () => {
   scrollTo(0, 0);
   root.querySelector('h1')?.focus({ preventScroll: true });
 });
+// Opening the site without an address goes through the figures and the chat test first.
+if (!location.hash) history.replaceState(null, '', '#/start');
 startGlobe();
 playIntro();
 render();

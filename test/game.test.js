@@ -175,3 +175,17 @@ test('intro line changes on every visit and survives junk in storage', async () 
   for (let i = 0; i < LINES.length; i += 1) assert.equal(nextLine(String(i)), (i + 1) % LINES.length);
   for (const junk of [null, '', 'x', '-1', '9']) assert.ok(nextLine(junk) >= 0 && nextLine(junk) < LINES.length);
 });
+
+test('welcome: every text in both languages, every figure sourced, verdicts follow the answers', async () => {
+  const w = await import('../src/data/welcome.js');
+  for (const k of ['WELCOME', 'FACTS', 'TEST', 'LAST_REPLY', 'VERDICTS']) walk(w[k], k);
+  assert.ok(w.WELCOME.sources.length >= 1 && w.WELCOME.sources.every((s) => s.href.startsWith('https://')));
+  for (const s of w.TEST) {
+    assert.deepEqual(s.me.map((c) => c.score).sort(), [0, 1, 2]);
+    if (s.reply) assert.equal(s.reply.length, 3);
+  }
+  assert.equal(w.verdictFor([2, 2, 2]), 'great');
+  assert.equal(w.verdictFor([2, 1, 2]), 'mid');
+  assert.equal(w.verdictFor([2, 2, 0]), 'bad');
+  assert.equal(w.verdictFor([1, 1, 1]), 'mid');
+});

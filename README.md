@@ -24,6 +24,8 @@ since the start of the year. It said students then bring in friends and classmat
 
 On every visit a dotted 3D globe appears first, then the splash shows the logo, the ARBALMA wordmark and one line that changes each time: «Tek özıñe sen», «eşkımge senbe.», «aldanyp qalma». A tap or any key skips it. The globe then moves behind the page and keeps turning.
 
+Opening the site without an address then shows four sourced figures about fraud in Kazakhstan and a «Начать сейчас» button. It leads to a full-screen chat with a fake "recruiter": three answers, then a verdict with an explanation for each answer. If any answer gave something away, the button reads «Начать сейчас»; for clean or hesitant answers it reads «Попробовать». Both open the missions. The answers are not saved.
+
 ### Training
 
 | Part | What the student does |
@@ -83,7 +85,7 @@ Plain HTML, CSS and JavaScript modules, with no build step and no package instal
 | [src/content.js](src/content.js) | Text of the help screens, and the practice chat |
 | [src/checker.js](src/checker.js) | Checklist and its risk rating |
 
-Browsers cache the JavaScript modules, so every module import and `index.html` carry a version (`?v=16`). After changing
+Browsers cache the JavaScript modules, so every module import and `index.html` carry a version (`?v=19`). After changing
 anything in `src/` or `style.css`, raise the number everywhere; a test fails if the versions do not match.
 | [server](server) | Experimental API, not connected to the website |
 | [test](test) | Automated tests |

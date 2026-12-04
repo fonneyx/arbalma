@@ -1,6 +1,6 @@
 // Dotted WebGL globe (cobe, MIT, vendored in /vendor/cobe). It opens the splash, then
 // stays behind the page and keeps turning. Markers sit on Almaty, Astana and Shymkent.
-import createGlobe from '../vendor/cobe/cobe.js?v=16';
+import createGlobe from '../vendor/cobe/cobe.js?v=19';
 
 const rad = (d) => (d * Math.PI) / 180;
 // Same mapping as cobe's own examples: faces the given longitude to the viewer.

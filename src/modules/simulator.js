@@ -1,9 +1,9 @@
-import { missionById } from '../data/missions.js?v=16';
-import { SCAMS } from '../data/scams.js?v=16';
-import { G, CAT_NAMES } from '../data/game.js?v=16';
-import { recordMission, missionXp } from '../state/progress.js?v=16';
-import { store } from '../state/store.js?v=16';
-import { h, t, icon, money, onLeave, prop, calm, riseLetters } from '../ui.js?v=16';
+import { missionById } from '../data/missions.js?v=19';
+import { SCAMS } from '../data/scams.js?v=19';
+import { G, CAT_NAMES } from '../data/game.js?v=19';
+import { recordMission, missionXp } from '../state/progress.js?v=19';
+import { store } from '../state/store.js?v=19';
+import { h, t, icon, money, onLeave, prop, calm, riseLetters } from '../ui.js?v=19';
 
 const initials = (name) => name.replace(/[«»"()·]/g, ' ').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
@@ -168,8 +168,8 @@ export function simulator(id) {
         h('h3', {}, t(G.rules)),
         h('ul', { className: 'rules' }, m.rules.map((x) => h('li', {}, icon('check'), t(x))))),
       h('div', { className: 'actions' },
-        h('button', { type: 'button', className: 'btn primary', onclick: () => dispatchEvent(new HashChangeEvent('hashchange')) }, t(G.replay)),
-        h('a', { href: '#/', className: 'btn' }, t(G.toMissions))),
+        h('a', { href: '#/', className: 'btn primary' }, t(G.toMissions)),
+        h('button', { type: 'button', className: 'btn', onclick: () => dispatchEvent(new HashChangeEvent('hashchange')) }, t(G.replay))),
       h('nav', { className: 'more' },
         entry ? h('a', { href: '#/base/' + entry.id, className: 'go' }, icon('book'), h('strong', {}, t(G.learnMore)), h('span', {}, t(entry.title))) : null,
         h('a', { href: '#/already', className: 'go help' }, icon('buoy'), h('strong', {}, t(G.realLife)), h('span', {}, t(G.realLifeSub)))),

@@ -414,3 +414,53 @@ html.intro-on .intro { animation: intro-fallback .5s 6.5s forwards; }
 @keyframes rise-letter { from { opacity: 0; translate: 0 .62em; } }
 .intro-line { overflow: visible; }
 .rt { min-width: 0; }
+
+/* Welcome: figures after the splash, then a full-screen chat test. No status bar or tabs on either. */
+body:has(main[data-view="start"]) .status,
+body:has(main[data-view="start"]) .tabs,
+body:has(main[data-view="test"]) .top,
+body:has(main[data-view="test"]) .tabs { display: none; }
+body:has(main[data-view="start"]), body:has(main[data-view="test"]) { padding-bottom: 0; }
+.welcome-h { margin-top: 1.75rem; }
+.facts { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fact { display: grid; align-content: start; gap: .35rem; padding: 1rem 1.1rem; border-radius: 16px; background: rgba(28, 28, 35, .82); border: 1px solid var(--line2); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: arrive .6s var(--ease) both; }
+.fact:nth-child(2) { animation-delay: .1s; }
+.fact:nth-child(3) { animation-delay: .2s; }
+.fact:nth-child(4) { animation-delay: .3s; }
+.fact-num { font: 800 clamp(1.7rem, 7vw, 2.6rem)/1 var(--display); letter-spacing: -.02em; color: var(--volt); white-space: nowrap; }
+.fact:first-child .fact-num { color: var(--bait); }
+.fact span { color: var(--soft); font-size: .92rem; line-height: 1.4; }
+.sources { margin-top: .9rem; font-size: .8rem; color: var(--caption); }
+.sources a { color: var(--soft); }
+.welcome-go { position: sticky; bottom: 0; display: grid; justify-items: center; gap: .1rem; margin-top: 1.5rem; padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(transparent, var(--bg) 35%); }
+.welcome-go .btn { width: min(100%, 24rem); }
+.welcome-go .hint { margin: .3rem 0 0; font-size: .88rem; }
+.skip-link { font-size: .85rem; color: var(--caption); padding: .4rem; }
+@media (max-width: 480px) { .fact { padding: .85rem .9rem; } .fact span { font-size: .85rem; } }
+
+.phone.full { height: 100svh; min-height: 0; margin: 0 -1rem; border-radius: 0; border-width: 0; }
+@media (min-width: 760px) {
+  .phone.full { height: calc(100svh - 2rem); margin: 1rem 0; border-radius: 20px; border-width: 1px; }
+}
+.phone.full .log { padding: 1.25rem 1rem; }
+.phone.full .msg { font-size: 1.02rem; }
+
+.verdict-screen { min-height: 100svh; display: grid; align-content: center; padding: 2rem 0; }
+.verdict-screen h1 { margin-top: .75rem; }
+.verdict-screen .lead { max-width: 40ch; }
+.verdict-screen h2 { margin: 1rem 0 .5rem; font-size: 1rem; color: var(--soft); }
+.v-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--volt-dim); color: var(--volt); animation: arrive .6s var(--ease) both; }
+.v-icon .icon { width: 1.8rem; height: 1.8rem; }
+.v-bad .v-icon { background: rgba(255, 181, 71, .14); color: var(--bait); }
+.v-answers { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.v-answers li { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem .9rem; border-radius: 14px; background: var(--raise); border: 1px solid var(--line); animation: arrive .5s var(--ease) both; }
+.v-answers li:nth-child(2) { animation-delay: .1s; }
+.v-answers li:nth-child(3) { animation-delay: .2s; }
+.v-answers li > .icon { margin-top: .15rem; }
+.v-answers strong { display: block; }
+.v-answers li span span { display: block; margin-top: .2rem; color: var(--soft); font-size: .9rem; line-height: 1.45; }
+.v-answers .a-ok > .icon { color: var(--ok); }
+.v-answers .a-mid > .icon { color: var(--bait); }
+.v-answers .a-bad { background: var(--stop-bg); border-color: rgba(255, 107, 125, .35); }
+.v-answers .a-bad > .icon { color: var(--stop); }
+.verdict-screen .actions .btn.big { margin-top: 0; }
