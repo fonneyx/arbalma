@@ -1,7 +1,7 @@
 // The two screens a visitor sees after the splash: real figures, then a full-screen chat with a "recruiter".
 // Answers live only in memory; nothing about the test is saved.
-import { WELCOME as W, FACTS, TEST, LAST_REPLY, VERDICTS, verdictFor } from '../data/welcome.js?v=20';
-import { h, t, icon, onLeave, calm, riseLetters } from '../ui.js?v=20';
+import { WELCOME as W, FACTS, TEST, LAST_REPLY, VERDICTS, verdictFor } from '../data/welcome.js?v=21';
+import { h, t, icon, onLeave, calm, riseLetters } from '../ui.js?v=21';
 
 const fmt = (n) => new Intl.NumberFormat('ru').format(n);
 
@@ -115,8 +115,7 @@ export function welcomeTest() {
           icon(scores[i] === 2 ? 'check' : scores[i] === 1 ? 'info' : 'x'),
           h('span', {}, h('strong', {}, t(s.me.find((c) => c.score === scores[i]).say)), h('span', {}, t(s.why)))))),
       h('div', { className: 'actions' },
-        h('a', { href: '#/', className: 'btn primary big' }, t(v.cta), icon('arrow')),
-        h('button', { type: 'button', className: 'btn', onclick: () => dispatchEvent(new HashChangeEvent('hashchange')) }, t(W.again))));
+        h('a', { href: '#/', className: 'btn primary big' }, t(v.cta), icon('arrow'))));
     screen.replaceWith(out);
     for (const el of out.querySelectorAll('h1, h2')) riseLetters(el);
     scrollTo(0, 0);

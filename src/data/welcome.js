@@ -24,7 +24,6 @@ export const WELCOME = {
   close: { ru: 'Выйти из чата', kk: 'Чаттан шығу' },
 
   yourAnswers: { ru: 'Твои ответы', kk: 'Сенің жауаптарың' },
-  again: { ru: 'Пройти ещё раз', kk: 'Қайта өту' },
 };
 
 // Facts on the first screen. `value` counts up; `big` is shown as is.
